@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+# Build output
+bin/
+obj/
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+# MacCatalyst/iOS/Android build
+*.apk
+*.ipa
+*.app
+# Maui generated
+Resources/Raw/
+# Others
+*.log
+*.tmp
+*.cache

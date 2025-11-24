@@ -1,0 +1,100 @@
+{
+  "field": {
+    "width": 1080,
+    "height": 1920,
+    "mobileOptimized": false
+  },
+  "unit": {
+    "cellSize": 4,
+    "cellSpacing": 1
+  },
+  "scale": {
+    "force100Percent": true,
+    "manualFactor": 1.0
+  },
+  "control": {
+    "deadZonePercent": 0.20,
+    "accelZonePercent": 0.25,
+    "edgeZonePercent": 0.15
+  },
+  "enemySpeedBase": 30,
+  "models": {
+    "enemies": {
+      "fighterA": [
+        [ 0, 1, 1, 0 ],
+        [ 1, 1, 1, 1 ],
+        [ 1, 1, 1, 1 ],
+        [ 1, 0, 0, 1 ]
+      ],
+      "fighterB": [
+        [ 0, 1, 1, 1, 0 ],
+        [ 1, 1, 1, 1, 1 ],
+        [ 1, 1, 1, 1, 1 ],
+        [ 1, 0, 1, 0, 1 ]
+      ],
+      "fighterC": [
+        [ 0, 2, 0, 2, 0 ],
+        [ 2, 2, 2, 2, 2 ],
+        [ 1, 1, 1, 1, 1 ],
+        [ 1, 0, 1, 0, 1 ],
+        [ 1, 0, 1, 0, 1 ]
+      ]
+    },
+    "barricades": {
+      "blockSmall": [
+        [ 1, 1, 1, 1, 1 ],
+        [ 1, 1, 1, 1, 1 ],
+        [ 1, 1, 1, 1, 1 ],
+        [ 1, 1, 1, 1, 1 ]
+      ],
+      "blockMax": [
+        [ 2, 2, 2, 2, 2, 2 ],
+        [ 2, 2, 1, 1, 2, 2 ],
+        [ 1, 1, 1, 1, 1, 1 ],
+        [ 1, 1, 1, 1, 1, 1 ]
+      ]
+    },
+    "player": {
+      "playerShip": [
+        [ 0, 1, 1, 1, 0 ],
+        [ 1, 1, 1, 1, 1 ],
+        [ 1, 1, 0, 1, 1 ]
+      ]
+    }
+  },
+  "cellMap": {
+    "1": { "hp": 1, "color": "Green" },
+    "2": { "hp": 2, "color": "Yellow" }
+  },
+  "UILayout": [
+    { "name": "ad", "percent": 5 },
+    { "name": "header", "percent": 5 },
+    { "name": "game", "percent": 70 },
+    { "name": "controls", "percent": 20 }
+  ],
+  "levels": [
+    {
+      "barricadeModels": ["blockSmall","blockMax","blockMax","blockSmall"],
+      "enemyModelsRow": [
+        ["fighterB","fighterC","fighterC","fighterB"],
+        ["fighterA","fighterA","fighterA","fighterA"]
+      ],
+      "enemyRowSpacing": 25,
+      "enemyTopOffset": 5,
+      "cellSize": 4,
+      "cellSpacing": 1
+    },
+    {
+      "barricadeModels": ["blockSmall","blockSmall","blockMax","blockSmall"],
+      "enemyModelsRow": [
+        ["fighterB","fighterC","fighterA","fighterB"],
+        ["fighterC","fighterA","fighterB","fighterC"],
+        ["fighterA","fighterB","fighterC","fighterA"]
+      ],
+      "enemyRowSpacing": 25,
+      "enemyTopOffset": 5,
+      "cellSize": 4,
+      "cellSpacing": 1
+    }
+  ]
+}

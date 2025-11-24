@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyInvader.MainPage">
+
+    <Grid Padding="30">
+        <VerticalStackLayout Spacing="20" VerticalOptions="Center">
+            <Label Text="My Invader" FontSize="32" HorizontalOptions="Center" />
+            <Button x:Name="PlayBtn" Text="Play" Clicked="PlayBtn_Clicked" HorizontalOptions="Center" WidthRequest="200" />
+            <Label Text="Controls: hold ◀ ▶ to move, hold Fire to auto-fire" FontSize="14" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

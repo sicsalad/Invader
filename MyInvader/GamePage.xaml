@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyInvader.GamePage"
+             BackgroundColor="Black">
+
+    <Grid x:Name="RootGrid" RowDefinitions="*,Auto" ColumnDefinitions="*,Auto">
+    <!-- Rows will be adjusted at runtime according to config (ad/header/game/controls) -->
+    <Frame x:Name="AdFrame" Grid.Column="0" Grid.Row="0" HasShadow="False" Padding="8" Margin="0" BackgroundColor="#101010" HorizontalOptions="FillAndExpand" VerticalOptions="Start">
+      <Label x:Name="AdLabel" Text="Reklám" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+    </Frame>
+
+    <Frame x:Name="HeaderFrame" Grid.Column="0" Grid.Row="1" HasShadow="False" Padding="8" Margin="0" BackgroundColor="#0D0D0D" HorizontalOptions="FillAndExpand" VerticalOptions="Start">
+      <Label x:Name="HeaderLabel" Text="HP: -   Lives: -" TextColor="White" HorizontalOptions="Start" VerticalOptions="Center" />
+    </Frame>
+
+    <!-- Left: Game area fills available space; main game frame -->
+    <Frame x:Name="GameFrame" Grid.Column="0" Grid.Row="2" HasShadow="True" Padding="8" Margin="0" BackgroundColor="Black" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+      <GraphicsView x:Name="GameView" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand" />
+    </Frame>
+
+    <!-- Right: Config panel (visible on Windows) -->
+    <ScrollView Grid.Column="1" Grid.Row="0" x:Name="ConfigPanel" BackgroundColor="#111" IsVisible="False" WidthRequest="300">
+      <StackLayout Padding="12" Spacing="8">
+        <Label Text="Config (runtime)" TextColor="White" FontAttributes="Bold" />
+        <Label x:Name="CfgStatus" Text="Config not loaded" TextColor="LightGray" />
+        <Frame BackgroundColor="#222" Padding="8">
+          <StackLayout Spacing="6">
+            <Label Text="Field (logical viewport)" TextColor="White" FontAttributes="Bold" />
+            <StackLayout Orientation="Horizontal" Spacing="6">
+              <Label Text="Width:" TextColor="LightGray" VerticalOptions="Center" WidthRequest="60" />
+              <Entry x:Name="FieldWidthEntry" Keyboard="Numeric" TextColor="White" BackgroundColor="#000" />
+            </StackLayout>
+            <StackLayout Orientation="Horizontal" Spacing="6">
+              <Label Text="Height:" TextColor="LightGray" VerticalOptions="Center" WidthRequest="60" />
+              <Entry x:Name="FieldHeightEntry" Keyboard="Numeric" TextColor="White" BackgroundColor="#000" />
+            </StackLayout>
+            <StackLayout Orientation="Horizontal" Spacing="8">
+              <Button x:Name="ApplyFieldBtn" Text="Apply" Clicked="ApplyFieldBtn_Clicked" />
+              <Button x:Name="SaveConfigBtn" Text="Save" Clicked="SaveConfigBtn_Clicked" />
+            </StackLayout>
+            <Label x:Name="CfgMsg" Text="" TextColor="LightGreen" />
+          </StackLayout>
+        </Frame>
+      </StackLayout>
+    </ScrollView>
+
+    <!-- Controls row: single touch/mouse area for movement and fire -->
+    <Grid x:Name="ControlsArea" Grid.Row="3" Grid.ColumnSpan="2" BackgroundColor="#222" HeightRequest="100" VerticalOptions="End" HorizontalOptions="FillAndExpand">
+      <!-- Background image for controls -->
+      <Image Source="resources/images/controls_bg.png" Aspect="AspectFill" Opacity="0.7" IsVisible="True" />
+      <!-- GraphicsView for interaction -->
+      <GraphicsView x:Name="ControlsGraphicsView"
+        BackgroundColor="Transparent"
+        StartInteraction="OnControlsStartInteraction"
+        DragInteraction="OnControlsMoveInteraction"
+        EndInteraction="OnControlsEndInteraction"
+        HorizontalOptions="FillAndExpand"
+        VerticalOptions="FillAndExpand" />
+      <!-- Left arrow -->
+      <Image x:Name="LeftArrowImg" Source="resources/images/arrow_left.png" Aspect="AspectFit" IsVisible="False" HorizontalOptions="Start" VerticalOptions="Center" WidthRequest="40" HeightRequest="40" />
+      <!-- Right arrow -->
+      <Image x:Name="RightArrowImg" Source="resources/images/arrow_right.png" Aspect="AspectFit" IsVisible="False" HorizontalOptions="End" VerticalOptions="Center" WidthRequest="40" HeightRequest="40" />
+      <!-- Up arrow (fire) -->
+      <Image x:Name="UpArrowImg" Source="resources/images/arrow_up.png" Aspect="AspectFit" IsVisible="False" HorizontalOptions="Center" VerticalOptions="Start" WidthRequest="40" HeightRequest="40" />
+    </Grid>
+  </Grid>
+
+</ContentPage>
